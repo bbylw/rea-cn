@@ -5,6 +5,7 @@
   "engines": {
     "node": ">=26.0.0"
   },
+  "packageManager": "pnpm@12.25.1",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -22,7 +23,6 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.5",
-    "typescript": "6.0.3"
+    "typescript": "7.0.2"
   }
 }

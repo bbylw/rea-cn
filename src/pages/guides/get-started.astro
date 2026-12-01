@@ -424,7 +424,13 @@ npx rea-agents@latest setup</code></pre>
       </details>
       <pre data-label="全局安装 CLI"><code>npm install --global rea-agents</code></pre>
       <pre data-label="查询原生函数（需已配置 Ghidra）"><code>npx -y rea-agents@latest function "/absolute/path/to/program" main --provider ghidra --json</code></pre>
-      <pre data-label="macOS / Linux · curl 安装"><code>curl -fsSL https://raw.githubusercontent.com/morluto/rea/main/install.sh | bash</code></pre>
+      <p class="text-[14px] text-muted">
+        在 macOS 或 Linux 上，请先准备 Node.js，并审查固定发布标签中的安装脚本后再执行（不要直接管道运行默认分支脚本）：
+      </p>
+      <pre data-label="macOS / Linux · 审查固定版本脚本后安装"><code>rea_version=7.0.0
+curl -fsSL "https://raw.githubusercontent.com/morluto/rea/rea-agents-$&#123;rea_version&#125;/install.sh" -o rea-install.sh &amp;&amp;
+  less rea-install.sh &amp;&amp;
+  bash rea-install.sh --version "$rea_version"</code></pre>
     </details>
   </section>
 
@@ -452,7 +458,7 @@ npx rea-agents@latest setup</code></pre>
       <summary>更新或卸载 REA</summary>
       <pre data-label="更新智能体配置"><code>npx rea-agents@latest setup</code></pre>
       <p class="text-[14.5px]">
-        全局安装的 CLI 使用 <code>rea update</code> 更新；移除配置与 skill 使用 <code>npx rea-agents@latest uninstall</code>。
+        重新运行最新设置命令、确认变更并重启客户端即可刷新智能体连接；你也可以直接让编程助手帮你更新 REA。全局安装的 CLI 使用 <code>rea update</code> 更新；移除配置与 skill 使用 <code>npx rea-agents@latest uninstall</code>。
       </p>
     </details>
   </section>

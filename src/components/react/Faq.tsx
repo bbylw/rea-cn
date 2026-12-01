@@ -32,8 +32,8 @@ const ITEMS: Item[] = [
     a: "不会。REA 在本机分析目标。智能体会接收工具结果，而它背后的模型提供商有自己的数据政策，这一点取决于你选择的智能体。",
   },
   {
-    q: "遇到错误时该怎么办？",
-    a: "先更新，最近的版本很可能已修复了问题。通过 npm 安装的 CLI 运行 rea update；用 npx 设置智能体则重新执行 npx rea-agents@latest setup。完成设置更新后重启智能体，再重试同一任务。若问题依旧，请提交 issue 并附上 REA 版本、目标类型、复现步骤和错误输出。",
+    q: "遇到错误或需要更新时该怎么办？",
+    a: "先更新，最近的版本很可能已修复了问题。用 npx 设置智能体时重新运行 npx rea-agents@latest setup，确认变更后重启智能体（也可以直接让你的智能体帮你更新 REA）。通过 npm 全局安装的 CLI 运行 rea update。若问题依旧，请提交 issue 并附上 REA 版本、目标类型、复现步骤和错误输出。",
     code: "npx rea-agents@latest setup",
   },
 ];

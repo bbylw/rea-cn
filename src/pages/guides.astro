@@ -21,11 +21,31 @@ interface GuideEntry {
 
 const guides: GuideEntry[] = [
   {
+    eyebrow: "入门先读",
+    title: "新手指南与逆向工程基础",
+    body: "从没用过 AI 编程助手，或第一次听说逆向工程？从这里了解智能体工作流与逆向分析的基本概念，再开始你的第一次调查。",
+    linkLabel: "阅读新手指南（官网中文）",
+    href: "https://rea.tools/zh-CN/guides/new-to-ai-agents/",
+    external: true,
+    footnote: {
+      prefix: "也可以先看",
+      label: "什么是逆向工程",
+      href: "https://rea.tools/zh-CN/guides/what-is-reverse-engineering/",
+      suffix: "，或直接进入你的第一次调查。",
+    },
+  },
+  {
     eyebrow: "第一次调查",
     title: "设置 REA",
     body: "连接你的编程助手，或在终端中使用 REA。完成 MCP 服务注册与工作流指引安装后，即可开始第一次分析。",
     linkLabel: "开始使用 REA",
     href: "/guides/get-started",
+    footnote: {
+      prefix: "完成设置后，可以跟着",
+      label: "你的第一次调查",
+      href: "https://rea.tools/zh-CN/first-investigation/",
+      suffix: "跑通第一个真实目标。",
+    },
   },
   {
     eyebrow: "原生二进制",
@@ -65,6 +85,14 @@ const guides: GuideEntry[] = [
     linkLabel: "构建环境指南",
     href: "/guides/rl-environments",
   },
+  {
+    eyebrow: "Ghidra & IDA",
+    title: "让 AI 编程助手使用 Ghidra 或 IDA",
+    body: "已经在用 Ghidra 或 IDA 进行原生反编译？了解如何把现有分析引擎接入 REA，让智能体直接读取反编译结果与交叉引用。",
+    linkLabel: "阅读 Ghidra / IDA 指南（官网中文）",
+    href: "https://rea.tools/zh-CN/guides/ghidra-ida-ai-agent/",
+    external: true,
+  },
 ];
 
 const docs = [
@@ -87,7 +115,7 @@ const docs = [
     eyebrow="使用指南"
     title="REA 分析指南"
     lead="分析原生函数、Electron 导出流程、浏览器请求，或为智能体构建 RL 环境。每个指南都包含提示词、代码和结果。"
-    meta={["指南数量|5 篇", "包含内容|提示词 · 代码 · 结果", "更新方式|rea update"]}
+    meta={["指南数量|7 篇", "包含内容|提示词 · 代码 · 结果", "更新方式|rea update"]}
   />
 
   <section class="border-b border-line bg-paper">

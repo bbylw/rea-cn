@@ -1,31 +1,58 @@
 ---
 const cases = [
   {
-    title: "DX-Ball：重建声像计算",
-    lead: "沿声音调用追踪到根据位置计算声像的辅助函数，检查指令，把不完整的伪代码转成 C。",
+    title: "DX-Ball：还原游戏的声音左右定位",
+    lead: "还原砖块的位置如何决定你听到撞击声的方向，并用 3,205 个用例把重建的 C 代码与原版对照检查。",
     metrics: [
       { k: "测试用例", v: "3,205 全部通过" },
       { k: "字节复现", v: "63 / 63" },
     ],
-    href: "https://rea.tools/showcase/dx-ball/",
+    href: "https://rea.tools/zh-CN/showcase/dx-ball/",
     image: "/assets/case-dxball.webp",
     alt: "DX-Ball 游戏窗口两侧的扬声器图标，中间是一颗弹球",
     tag: "原生二进制",
   },
   {
-    title: "Notion：追踪 Electron 剪贴板桥",
-    lead: "找到渲染进程的剪贴板 API，沿 preload 和 IPC 追踪到主进程，并检查富格式剪贴板数据。",
+    title: "恐龙游戏：改变它的运行速度",
+    lead: "找到让游戏加速的规则（速度从 6 开始，低于 13 时每次更新增加 0.001），然后带着速度滑块把它重建出来。",
+    metrics: [{ k: "产物", v: "可交互重建版" }],
+    href: "https://rea.tools/zh-CN/examples/dino-lab/",
+    image: "/assets/case-dino.jpg",
+    alt: "重建的恐龙游戏正在跳跃，旁边有速度滑块以及智能体的回答",
+    tag: "网页游戏",
+  },
+  {
+    title: "Notion：追踪一次复制，从页面到剪贴板",
+    lead: "一步步追踪 Notion 桌面应用如何复制文本和 HTML，沿 preload 和 IPC 通道到达主进程剪贴板。",
     metrics: [{ k: "边界", v: "renderer → preload → main" }],
-    href: "https://rea.tools/showcase/notion/",
+    href: "https://rea.tools/zh-CN/showcase/notion/",
     image: "/assets/case-notion.webp",
     alt: "渲染进程窗口与主进程剪贴板之间的 IPC 桥接示意",
     tag: "JavaScript",
   },
   {
-    title: "TH04：恢复 DOS 环形子弹的计算",
+    title: "Aegis：重建一个 Android 应用的登录验证码",
+    lead: "找出 Aegis 身份验证器如何生成六位登录验证码，然后用一个可以拨动的时钟重建这个计算。",
+    metrics: [{ k: "时间窗口", v: "30 秒 TOTP" }],
+    href: "https://rea.tools/zh-CN/showcase/aegis/",
+    image: "/assets/case-aegis.jpg",
+    alt: "把时钟时间转换为 30 秒时间段和六位验证码的演示",
+    tag: "Android APK",
+  },
+  {
+    title: "CTF：破解一个 flag 校验程序",
+    lead: "找出 DownUnderCTF 中 masked squares 题目的校验逻辑，把 26 个掩码转化为方程，并用原始程序确认 flag。",
+    metrics: [{ k: "约束方程", v: "26 组掩码" }],
+    href: "https://rea.tools/zh-CN/showcase/ctf/",
+    image: "/assets/case-ctf.jpg",
+    alt: "flag 校验程序的掩码与方程求解示意",
+    tag: "逆向解题",
+  },
+  {
+    title: "TH04：还原 DOS 游戏的环形弹幕",
     lead: "检查原始 PC-98 游戏的 16 位指令，恢复固定角度和瞄准角度的计算，并与当年编译器输出对比。",
     metrics: [{ k: "指令宽度", v: "16-bit" }],
-    href: "https://rea.tools/showcase/th04/",
+    href: "https://rea.tools/zh-CN/showcase/th04/",
     image: "/assets/case-th04.webp",
     alt: "弹幕游戏中围绕中心发射点旋转排列的一圈子弹",
     tag: "旧版二进制",
@@ -45,7 +72,7 @@ const cases = [
     <a
       data-reveal
       style="--reveal-delay:170ms"
-      href="https://rea.tools/showcase/"
+      href="https://rea.tools/zh-CN/showcase/"
       target="_blank"
       rel="noopener noreferrer"
       class="link-underline mt-6 inline-block py-1.5 font-mono text-[12.5px] tracking-[0.1em] text-ink"

@@ -1,266 +1,132 @@
 <div align="center">
 
-[English](https://github.com/morluto/rea/blob/main/README.md) · **简体中文** · [繁體中文](https://github.com/morluto/rea/blob/main/docs/readme/README_zh-TW.md) · [日本語](https://github.com/morluto/rea/blob/main/docs/readme/README_ja.md) · [한국어](https://github.com/morluto/rea/blob/main/docs/readme/README_ko.md) · [Türkçe](https://github.com/morluto/rea/blob/main/docs/readme/README_tr.md) · [Русский](https://github.com/morluto/rea/blob/main/docs/readme/README_ru.md) · [Tiếng Việt](https://github.com/morluto/rea/blob/main/docs/readme/README_vi.md) · [ไทย](https://github.com/morluto/rea/blob/main/docs/readme/README_th.md) · [Deutsch](https://github.com/morluto/rea/blob/main/docs/readme/README_de.md) · [Español](https://github.com/morluto/rea/blob/main/docs/readme/README_es.md) · [Français](https://github.com/morluto/rea/blob/main/docs/readme/README_fr.md) · [Українська](https://github.com/morluto/rea/blob/main/docs/readme/README_uk.md) · [Polski](https://github.com/morluto/rea/blob/main/docs/readme/README_pl.md) · [Português (Brasil)](https://github.com/morluto/rea/blob/main/docs/readme/README_pt-BR.md) · [العربية](https://github.com/morluto/rea/blob/main/docs/readme/README_ar.md) · [فارسی](https://github.com/morluto/rea/blob/main/docs/readme/README_fa.md) · [Bahasa Indonesia](https://github.com/morluto/rea/blob/main/docs/readme/README_id.md) · [Italiano](https://github.com/morluto/rea/blob/main/docs/readme/README_it.md)
-· [Ελληνικά](https://github.com/morluto/rea/blob/main/docs/readme/README_el.md) · [മലയാളം](https://github.com/morluto/rea/blob/main/docs/readme/README_ml.md) · [Roman Urdu](https://github.com/morluto/rea/blob/main/docs/readme/README_ur-Latn.md) · [Română](https://github.com/morluto/rea/blob/main/docs/readme/README_ro.md) · [Български](https://github.com/morluto/rea/blob/main/docs/readme/README_bg.md)
+<img src="https://raw.githubusercontent.com/morluto/rea/main/docs/assets/rea-logo.png" alt="REA：逆向一切 标志" width="200">
 
 # REA：逆向一切
 
-<img src="https://raw.githubusercontent.com/morluto/rea/main/docs/assets/rea-logo.png" alt="REA：逆向一切" width="240">
-
-### 通过一个 MCP 服务，逆向分析二进制文件、应用程序和运行时行为。
-
 **看到喜欢的功能，弄清它的工作原理，深入到二进制层面。**
+
+向你的编程智能体询问某个应用、游戏或网站。REA 让它深入内部查看，<br />
+解释功能如何运作、展示证据，并为你的项目实现一个类似的版本。
 
 [![GitHub stars](https://img.shields.io/github/stars/morluto/rea?style=flat-square&logo=github)](https://github.com/morluto/rea/stargazers)
 [![Monthly npm downloads](https://img.shields.io/npm/dm/rea-agents?style=flat-square&label=npm%20downloads)](https://www.npmjs.com/package/rea-agents)
 [![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](https://raw.githubusercontent.com/morluto/rea/main/LICENSE)
-[![Join the REA Discord](https://img.shields.io/badge/Discord-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/GkcryMnJDM)
-[![Follow REA on X](https://img.shields.io/badge/X-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/reatools)
-[![Supported platforms: macOS, Windows, and Linux](https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-4493F8?style=flat-square)](https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md)
 [![skills.sh](https://skills.sh/b/morluto/rea?style=flat-square)](https://skills.sh/morluto/rea/reverse-engineer-anything)
 
-**[网站](https://rea.tools/zh-CN/) · [指南](https://rea.tools/zh-CN/guides/) · [案例](https://rea.tools/zh-CN/showcase/)**
+<sub>[English](https://github.com/morluto/rea/blob/main/README.md) · **简体中文** · [繁體中文](https://github.com/morluto/rea/blob/main/docs/readme/README_zh-TW.md) · [日本語](https://github.com/morluto/rea/blob/main/docs/readme/README_ja.md) · [한국어](https://github.com/morluto/rea/blob/main/docs/readme/README_ko.md) · [Türkçe](https://github.com/morluto/rea/blob/main/docs/readme/README_tr.md) · [Русский](https://github.com/morluto/rea/blob/main/docs/readme/README_ru.md) · [Tiếng Việt](https://github.com/morluto/rea/blob/main/docs/readme/README_vi.md) · [ไทย](https://github.com/morluto/rea/blob/main/docs/readme/README_th.md) · [Deutsch](https://github.com/morluto/rea/blob/main/docs/readme/README_de.md) · [Español](https://github.com/morluto/rea/blob/main/docs/readme/README_es.md) · [Français](https://github.com/morluto/rea/blob/main/docs/readme/README_fr.md) · [Українська](https://github.com/morluto/rea/blob/main/docs/readme/README_uk.md) · [Polski](https://github.com/morluto/rea/blob/main/docs/readme/README_pl.md) · [Português (Brasil)](https://github.com/morluto/rea/blob/main/docs/readme/README_pt-BR.md) · [العربية](https://github.com/morluto/rea/blob/main/docs/readme/README_ar.md) · [فارسی](https://github.com/morluto/rea/blob/main/docs/readme/README_fa.md) · [Bahasa Indonesia](https://github.com/morluto/rea/blob/main/docs/readme/README_id.md) · [Italiano](https://github.com/morluto/rea/blob/main/docs/readme/README_it.md) · [Ελληνικά](https://github.com/morluto/rea/blob/main/docs/readme/README_el.md) · [മലയാളം](https://github.com/morluto/rea/blob/main/docs/readme/README_ml.md) · [Roman Urdu](https://github.com/morluto/rea/blob/main/docs/readme/README_ur-Latn.md) · [Română](https://github.com/morluto/rea/blob/main/docs/readme/README_ro.md) · [Български](https://github.com/morluto/rea/blob/main/docs/readme/README_bg.md) · [हिन्दी](https://github.com/morluto/rea/blob/main/docs/readme/README_hi.md) · [Nederlands](https://github.com/morluto/rea/blob/main/docs/readme/README_nl.md) · [বাংলা](https://github.com/morluto/rea/blob/main/docs/readme/README_bn.md)</sub>
 
-<a href="https://discord.com/invite/GkcryMnJDM"><img alt="加入 REA 的 Discord 社区" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a> <a href="https://x.com/intent/follow?screen_name=reatools"><img alt="在 X 上关注 REA" src="https://img.shields.io/badge/Follow%20us%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" height="40"></a>
-
-[快速开始](#快速开始) · [案例](#案例) · [REA 的工作原理](#rea-的工作原理) · [可以分析什么](#可以分析什么) · [构建 RL 环境](#build-rl-environments) · [常见问题](#常见问题) · [文档](#文档)
-
-<code>npx rea-agents setup</code>
-
-</div>
-
-> [!IMPORTANT]
-> REA 官方来源： [morluto/rea](https://github.com/morluto/rea), [rea.tools](https://rea.tools/), [rea-agents](https://www.npmjs.com/package/rea-agents) (npm).
-> 请通过这些官方来源提供的安装和发布链接获取 REA。相似的仓库名称或复制的 README 不能证明下载内容来自官方。
-
-<div align="center">
+<a href="https://rea.tools/zh-CN/get-started/"><img alt="开始使用" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://discord.gg/GkcryMnJDM"><img alt="加入我们的 Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a> <a href="https://x.com/intent/follow?screen_name=reatools"><img alt="在 X 上关注 REA" src="https://img.shields.io/badge/Follow%20us%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" height="40"></a>
 
 <br />
 
-<img src="https://raw.githubusercontent.com/morluto/rea/main/docs/assets/rea-hopper-analysis.png" alt="REA 在 Hopper 中启动分析桥，检查原生二进制文件" width="1200" />
+<img src="https://raw.githubusercontent.com/morluto/rea/main/docs/assets/readme/hero.jpg" alt="你的编程智能体询问 REA：/usr/bin/true 是做什么的。REA 在 Hopper 中打开它，找到位于 0x100000368 的入口点，并展示两条指令：mov w0, #0x0 和 ret。程序报告成功并退出。" width="1000" />
 
-<br /><br />
-
-<table aria-label="REA 社区">
-<tr>
-<td align="center" width="360">
-  <a href="https://discord.gg/GkcryMnJDM">
-    <img src="https://raw.githubusercontent.com/morluto/rea/main/docs/assets/discord.svg" height="42" alt="Discord" /><br />
-    <strong>加入逆向工程社区</strong>
-  </a><br />
-  <sub>Discord · 问答 · 成果分享</sub>
-</td>
-<td align="center" width="360">
-  <a href="https://x.com/intent/follow?screen_name=reatools">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/morluto/rea/main/docs/assets/x-dark.svg" />
-      <img src="https://raw.githubusercontent.com/morluto/rea/main/docs/assets/x.svg" height="42" alt="X" />
-    </picture><br />
-    <strong>在 X 上关注 REA</strong>
-  </a><br />
-  <sub>@reatools · 版本发布 · 精选案例</sub>
-</td>
-</tr>
-</table>
-
-<br />
+<sub>REA 为智能体在 Hopper 中打开一个真实程序。答案附带了背后的指令。</sub>
 
 </div>
 
----
+## REA 能做什么
 
-在应用中看到一个想加入自己产品的功能？让智能体用 REA 调查它。即使没有源代码，智能体也可以检查应用、解释功能的工作方式、展示证据，并为你的项目实现类似功能。
+在某个应用里看到想加入自己产品的功能？让你的智能体用 REA 去调查。即使没有源代码，它也能检查这个应用、解释功能如何运作、展示证据，并为你的项目实现一个类似的版本。
 
-REA 将智能体连接到分析工具，用于检查原生二进制文件、JavaScript 和 Electron 应用、.NET 程序集以及网站。你也可以在终端中使用同样的工具。分析在本机运行，结果包含支撑各项结论的证据和相关限制。
-
-设置流程会向智能体注册 REA，并安装匹配的工作流指引。原生分析可以使用已有的 Hopper、Ghidra、IDA 或 Kuna；设置流程也可以在你批准后安装 Hopper。静态 JavaScript 分析不需要原生分析引擎。
+REA 把你的智能体连接到分析工具，用来检查原生二进制文件、JavaScript 和 Electron 应用、.NET 程序集以及网站。你也可以在终端里使用同样的工具。分析在你自己的电脑上运行，结果会附上支撑每个结论的证据和局限。
 
 ## 快速开始
 
-**[快速开始 · rea.tools](https://rea.tools/zh-CN/get-started/)**
+**[按照 rea.tools 上的设置指南操作](https://rea.tools/zh-CN/get-started/)**。它会针对你的电脑和智能体逐步讲解，并提供一段可以直接粘贴的提示词，让智能体替你完成 REA 的设置。
 
-### 设置智能体 (MCP)
+从没用过 AI 编程助手？先看[新手指南](https://rea.tools/zh-CN/guides/new-to-ai-agents/)。第一次听说逆向工程？读读[什么是逆向工程](https://rea.tools/zh-CN/guides/what-is-reverse-engineering/)。
 
-安装 [Node.js 和 npm](https://github.com/morluto/rea/blob/main/docs/reference/supported-targets.md) 后，在目标项目之外的可信目录中运行以下命令。
+安装好 [Node.js](https://rea.tools/zh-CN/get-started/#install-node) 后，在你打算分析的项目之外的一个可信文件夹中运行：
 
 ```bash
 npx rea-agents setup
 ```
 
-选择智能体，检查计划中的变更并批准。设置流程会添加 REA 的 MCP 服务和匹配的工作流指引，并备份已有配置。完成后重启智能体。
+选择你的智能体，批准设置计划，然后重启智能体。设置流程会先备份你现有的配置。原生分析可以使用你已有的 Hopper、Ghidra、IDA 或 Kuna；设置流程也可以在征得你同意后为你安装 Hopper。然后试试[你的第一次调查](https://rea.tools/zh-CN/first-investigation/)。
 
-[安装与设置](https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md)
+以后要更新时，再次运行 `npx rea-agents@latest setup`，或者直接让智能体帮你更新 REA。请只从本仓库、[rea.tools](https://rea.tools/zh-CN/) 或 [rea-agents npm 包](https://www.npmjs.com/package/rea-agents)获取 REA。
 
-询问智能体：
+设置流程支持[这些智能体](https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md#supported-agents)；其他支持本地 MCP 服务的智能体可以使用[手动注册](https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md#mcp-registry)。[安装指南](https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md)还介绍了更新和故障排查。
 
-```text
-弄清 Notes 应用的搜索功能如何工作，展示证据，并为我的项目实现类似功能。
-```
+## 案例展示
 
-把 Notes 替换为目标应用，并描述你想了解的功能。
+每个示例都从向智能体提出的一个问题开始。阅读案例，看看 REA 返回了哪些证据，以及结果是如何验证的。
 
-### 使用终端 (CLI)
+### 恐龙游戏：改变它的运行速度
 
-检查已解包的 JavaScript/Electron 应用目录或 ASAR 文件：
+<a href="https://rea.tools/zh-CN/examples/dino-lab/"><img src="https://raw.githubusercontent.com/morluto/rea/main/docs/assets/readme/dino.jpg" alt="重建的恐龙游戏正在跳跃，旁边有速度滑块，以及智能体的回答：速度从 6 开始，只要低于 13，每次更新增加 0.001。" width="800" /></a>
 
-```bash
-npx -y rea-agents@latest analyze-javascript-application /absolute/path/to/app --json
-```
+找到让游戏加速的规则，然后带着速度滑块把它重建出来。
+[试玩重建的游戏](https://rea.tools/zh-CN/examples/dino-lab/)
 
-结果包含模块、导入、Electron 边界及相关证据。将路径替换为你的目标路径，例如 Windows 上的 `"D:/apps/example"`。
+### Notion：追踪一次复制，从页面到剪贴板
 
-如果需要经常使用，可以安装 `rea` 命令：
+<a href="https://rea.tools/zh-CN/showcase/notion/"><img src="https://raw.githubusercontent.com/morluto/rea/main/docs/assets/readme/notion.jpg" alt="Notion 复制操作的路径：从页面经过 preload 和主进程到达 Electron 的剪贴板，由 notion:clipboard:write 通道连接。" width="800" /></a>
 
-```bash
-npm install --global rea-agents
-rea --help
-```
+一步步追踪 Notion 桌面应用如何复制文本和 HTML，并给出每一步的代码。[阅读案例](https://rea.tools/zh-CN/showcase/notion/)
 
-原生分析需要先配置分析提供方。原生命令、提供方选择、快照和脚本用法见 [CLI 与 Evidence 指南](https://github.com/morluto/rea/blob/main/docs/getting-started/cli.md)。
+### Aegis：重建一个 Android 应用的登录验证码
 
-[Linux 系统要求](https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md#linux-owned-process-prerequisite)
+<a href="https://rea.tools/zh-CN/showcase/aegis/"><img src="https://raw.githubusercontent.com/morluto/rea/main/docs/assets/readme/aegis.jpg" alt="一个演示：把时钟时间转换为 30 秒的时间段和六位验证码，旁边是智能体的回答：应用把时间段编号与账户密钥混合计算。" width="800" /></a>
 
-### 更新 REA
+找出 Aegis 身份验证器如何生成六位登录验证码，然后用一个可以拨动的时钟重建这个计算。[阅读案例](https://rea.tools/zh-CN/showcase/aegis/)
 
-通过 `npm install --global` 或 `bun add --global` 安装的 CLI 使用：
+### DX-Ball：还原游戏的声音左右定位
 
-```bash
-rea update
-```
+<a href="https://rea.tools/zh-CN/showcase/dx-ball/"><img src="https://raw.githubusercontent.com/morluto/rea/main/docs/assets/readme/dx-ball.jpg" alt="DX-Ball 的声音定位计算：从位于 0x00406400 的函数到可维护的 C 代码，并用 3,205 个原始用例验证。" width="800" /></a>
 
-如果使用 `npx`，通过以下命令更新智能体设置：
+还原砖块的位置如何决定你听到撞击声的方向，并用 3,205 个用例把重建的 C 代码与原版对照检查。
+[阅读案例](https://rea.tools/zh-CN/showcase/dx-ball/) ·
+[重建项目仓库](https://github.com/N0zoM1z0/dx-ball)
 
-```bash
-npx rea-agents@latest setup
-```
+### CTF：破解一个 flag 校验程序
 
-[更新与卸载](https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md#diagnose-update-and-remove)
+<a href="https://rea.tools/zh-CN/showcase/ctf/"><img src="https://raw.githubusercontent.com/morluto/rea/main/docs/assets/readme/ctf.jpg" alt="flag 校验程序的其中一个掩码只选中一个位置，旁边是智能体的回答：26 个掩码给出 26 个方程，解出它们就得到 flag。" width="800" /></a>
 
-## 案例
+找出 DownUnderCTF 中 masked squares 题目的校验逻辑，把它们转化为方程，并用原始程序确认 flag。
+[阅读案例](https://rea.tools/zh-CN/showcase/ctf/)
 
-<a href="https://rea.tools/zh-CN/showcase/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/morluto/rea/main/docs/assets/rea-showcases-dark.svg" />
-    <img alt="DX-Ball 声音平移、Notion 剪贴板桥接与 TH04 弹幕环案例的插图" src="https://raw.githubusercontent.com/morluto/rea/main/docs/assets/rea-showcases.svg" />
-  </picture>
-</a>
+### TH04：还原 DOS 游戏的环形弹幕
 
-<table>
-<tbody>
-<tr><td>
-<h3>DX-Ball：重建声像计算</h3>
-<p>沿声音调用追踪到根据位置计算声像的辅助函数，检查指令，将不完整的伪代码转为 C。重建结果通过了 3,205 个原始 x86 测试用例，并复现了编译后函数的全部 63 个字节。</p>
-<p><a href="https://rea.tools/zh-CN/showcase/dx-ball/">阅读案例</a> ·
-<a href="https://github.com/N0zoM1z0/dx-ball">重建项目仓库</a></p>
-</td></tr>
-<tr><td>
-<h3>Notion：追踪 Electron 剪贴板桥</h3>
-<p>找到渲染进程的剪贴板 API，沿 preload 和 IPC 追踪到主进程，并检查富格式剪贴板数据。</p>
-<p><a href="https://rea.tools/zh-CN/showcase/notion/">阅读案例</a></p>
-</td></tr>
-<tr><td>
-<h3>TH04：恢复 DOS 环形子弹的计算</h3>
-<p>检查原始 PC-98 游戏的 16 位指令，恢复固定角度和瞄准角度的计算，并将重建的 C++ 与当年的编译器输出进行对比。</p>
-<p><a href="https://rea.tools/zh-CN/showcase/th04/">阅读案例</a> ·
-<a href="https://github.com/N0zoM1z0/th04">重建项目仓库</a></p>
-</td></tr>
-</tbody>
-</table>
+<a href="https://rea.tools/zh-CN/showcase/th04/"><img src="https://raw.githubusercontent.com/morluto/rea/main/docs/assets/readme/th04.jpg" alt="两个各含 16 颗子弹的弹幕环，一个方向固定，一个瞄准玩家，子弹之间相隔 16 个角度单位。" width="800" /></a>
 
-如果你用 REA 分析了有趣的目标，我们很想了解。欢迎通过 [issue](https://github.com/morluto/rea/issues) 或 [pull request](https://github.com/morluto/rea/pulls) 分享案例，说明目标、你的问题、REA 如何提供帮助，以及你的发现。
+找出这款 PC-98 游戏如何排布一圈子弹，并让它瞄准玩家。
+[阅读案例](https://rea.tools/zh-CN/showcase/th04/) ·
+[重建项目仓库](https://github.com/N0zoM1z0/th04)
+
+[查看全部案例](https://rea.tools/zh-CN/showcase/)
+
+用 REA 分析过有趣的东西？欢迎通过 [issue](https://github.com/morluto/rea/issues) 或 [pull request](https://github.com/morluto/rea/pulls) 分享，说明目标、你的问题和你的发现。
 
 ## REA 的工作原理
 
-智能体通过 MCP 调用 REA，检查目标并追踪相关代码。REA 返回发现及对应证据。智能体据此提出后续问题、解释行为，或编写并测试实现。CLI 命令使用同样的工作流。
+1. **你提问**：向智能体询问你电脑上的某个应用、游戏或网站。
+2. **REA 深入查看**：替智能体检查它，借助 Hopper、Ghidra 或 IDA 等工具，找到功能背后的代码。
+3. **智能体阅读证据**：包括代码、它在哪里被使用，以及哪些地方仍然未知。它还可以继续向 REA 追问。
+4. **智能体运用所学**：解释这个功能，或者为你的项目实现并测试一个类似的版本。
 
-![REA 调查流程：智能体询问本地目标的行为，REA 使用分析工具检查和追踪目标，智能体再利用返回的代码、引用和未知项进行解释、实现与测试。](https://raw.githubusercontent.com/morluto/rea/main/website/public/assets/figures/rea-investigation-flow.svg)
-
-[打开完整尺寸的图示](https://raw.githubusercontent.com/morluto/rea/main/website/public/assets/figures/rea-investigation-flow.svg)。
+智能体通过 MCP 连接 REA，命令行工具也执行同样的步骤。
 
 <a id="current-status"></a>
 
 ## 可以分析什么
 
-原生二进制文件 · JavaScript / Electron · 网站 · .NET 程序集 · Android APK · 固件 · 进程行为
-
-[支持的格式与运行要求](https://github.com/morluto/rea/blob/main/docs/reference/supported-targets.md)
+REA 支持原生二进制文件、JavaScript 和 Electron 应用、网站、.NET 程序集、Android 应用、固件，以及录制下来的运行时和网络活动。见[支持的目标与运行要求](https://github.com/morluto/rea/blob/main/docs/reference/supported-targets.md)和[指南](https://rea.tools/zh-CN/guides/)。
 
 <a id="choosing-a-deep-analysis-provider"></a>
 
-[选择分析引擎](https://github.com/morluto/rea/blob/main/docs/reference/supported-targets.md#choosing-a-deep-analysis-provider)
+进行原生反编译时，请选择支持你的目标格式和操作系统的分析提供方。见[选择深度分析提供方](https://github.com/morluto/rea/blob/main/docs/reference/supported-targets.md#choosing-a-deep-analysis-provider)。已经在用 Ghidra 或 IDA？请看[让 AI 编程助手使用 Ghidra 或 IDA](https://rea.tools/zh-CN/guides/ghidra-ida-ai-agent/)。
 
-<a id="build-rl-environments"></a>
+## 其他内容
 
-## 构建 RL 环境
-
-基于录制的网页会话或 Linux 桌面应用构建本地环境，让智能体练习任务并检查结果。
-
-[构建 RL 环境](https://rea.tools/guides/rl-environments/)
+- **命令行工具。** 在终端中运行同样的分析，例如 `npx -y rea-agents@latest analyze-javascript-application /path/to/app --json`。见 [CLI 与 Evidence 指南](https://github.com/morluto/rea/blob/main/docs/getting-started/cli.md)。
+- **供智能体练习的环境。** 为录制的网页会话或 Linux 桌面应用构建一个本地副本，让智能体可以练习任务并检查结果。见[构建 RL 环境](https://rea.tools/zh-CN/guides/rl-environments/)。
 
 ## 常见问题
 
-<details>
-<summary><strong>哪些智能体可以使用 REA？</strong></summary>
-
-任何支持本地 MCP 服务的智能体都可以使用。设置流程会配置[受支持的智能体](https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md#supported-agents)；其他客户端可通过[手动注册 MCP](https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md#mcp-registry) 使用。
-
-</details>
-
-<details>
-<summary><strong>需要 Hopper、Ghidra、IDA 或 Kuna 吗？</strong></summary>
-
-深入的原生分析需要其中一个引擎。静态 JavaScript 和 .NET 检查不需要原生分析引擎。设置流程可以在你批准后安装 Hopper；Ghidra、IDA 和 Kuna 则使用已有安装。见[提供方设置](https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md#hopper)。
-
-</details>
-
-<details>
-<summary><strong>需要先启动 Hopper 吗？</strong></summary>
-
-REA 会在操作需要时启动 Hopper。在 macOS 上，首次运行时可能会出现对话框，让你选择演示模式或激活许可证。见 [Hopper 启动与故障排查](https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md#launcher-paths-and-troubleshooting)。
-
-</details>
-
-<details>
-<summary><strong>从 skills.sh 安装 skill 有什么作用？</strong></summary>
-
-skill 为智能体提供调查指引。使用 `npx rea-agents setup` 注册 REA 的 MCP 服务并安装匹配的指引，然后重启智能体。见[仅安装 skill](https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md#skill-only-installation)。
-
-</details>
-
-<details>
-<summary><strong>REA 返回什么代码？</strong></summary>
-
-原生分析返回伪代码和汇编。JavaScript/Electron 分析恢复模块及其关系。智能体利用这些发现编写并测试实现；[案例](#案例)提供了完整示例。
-
-</details>
-
-<details>
-<summary><strong>REA 会上传我的应用吗？</strong></summary>
-
-REA 在本机分析目标。智能体会接收工具结果，其模型提供商有自己的数据政策。
-
-</details>
-
-<details>
-<summary><strong>遇到错误时该怎么办？</strong></summary>
-
-先更新；最近的版本可能已经修复了问题。
-
-通过 npm 安装的 CLI 使用：
-
-```bash
-rea update
-```
-
-通过 `npx` 设置智能体时使用：
-
-```bash
-npx rea-agents@latest setup
-```
-
-如果正在使用智能体，请完成[设置更新](#更新-rea)并重启智能体。重试同一任务。如果问题仍然存在，请[提交 issue](https://github.com/morluto/rea/issues)，附上 REA 版本、目标类型、复现步骤和错误输出。
-
-</details>
+想知道是否需要 Hopper、你的应用会不会被上传，或者出问题时该怎么办？[常见问题](https://rea.tools/zh-CN/faq/)里有答案，也随时欢迎你在 [Discord](https://discord.gg/GkcryMnJDM) 上提问。
 
 ## 文档
 
@@ -270,21 +136,21 @@ npx rea-agents@latest setup
 - [就绪检查与故障排查](https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md#check-readiness-for-your-task)：诊断特定智能体或分析引擎。
 - [CLI 与 Evidence](https://github.com/morluto/rea/blob/main/docs/getting-started/cli.md)：命令、提供方选择、快照、导入/导出和退出状态。
 - [MCP 契约](https://github.com/morluto/rea/blob/main/docs/reference/mcp-contracts.md)和[智能体提示词](https://github.com/morluto/rea/blob/main/docs/getting-started/mcp-prompts.md)：工具结果、会话和引导式调查。
-- [工具目录](https://github.com/morluto/rea/blob/main/docs/reference/mcp-contracts.md#generated-catalog)：构建时生成的工具、提供方和 CLI 命令清单。
+- [工具目录](https://github.com/morluto/rea/blob/main/docs/reference/mcp-contracts.md#generated-catalog)：自动生成的工具、提供方和 CLI 命令清单。
 
 请按照 [SECURITY.md](https://github.com/morluto/rea/blob/main/SECURITY.md) 报告漏洞。
 
-## 社区与支持
+## 社区
 
-- **Discord** — 欢迎提问、分享你的研究，加入由五万多名逆向工程爱好者和开发者组成的社区！ [![Discord](https://img.shields.io/badge/Join%20Discord-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/GkcryMnJDM)
-- **Twitter / X** — 关注 [@reatools](https://x.com/reatools) 获取更新与公告。
-- **反馈与建议** — 想要新功能或支持某种文件格式？欢迎在 [GitHub](https://github.com/morluto/rea/issues) 或 [Discord](https://discord.gg/GkcryMnJDM) 告诉我们。
+- **[Discord](https://discord.gg/GkcryMnJDM)**：提问，分享你正在调查的内容。
+- **[X (@reatools)](https://x.com/reatools)**：版本发布和新案例。
+- **[GitHub issues](https://github.com/morluto/rea/issues)**：报告错误，或请求新功能、新文件格式。
 
-## Star 历史
+## 参与贡献
 
-🎉 **GitHub Star 达到 400,000 个，感谢大家！**
+欢迎帮助改进 REA！你可以[提交 issue](https://github.com/morluto/rea/issues) 报告错误或建议功能，也可以[提交 pull request](https://github.com/morluto/rea/pulls) 改进代码或文档。开发设置和检查见 [CONTRIBUTING.md](https://github.com/morluto/rea/blob/main/CONTRIBUTING.md)，验证流程见[测试指南](https://github.com/morluto/rea/blob/main/docs/development/testing.md)。
 
-感谢每一位使用 REA、报告错误、提出功能需求、测试构建和贡献修复的朋友。
+感谢每一位使用 REA、报告错误、测试构建和贡献修复的朋友。
 
 <a href="https://rea.tools/zh-CN/contributors/">
   <img src="https://raw.githubusercontent.com/morluto/rea/main/website/public/contributors/avatars.png" alt="REA 贡献者" />
@@ -298,20 +164,14 @@ npx rea-agents@latest setup
   </picture>
 </a>
 
-## 参与贡献
-
-欢迎帮助改进 REA！你可以[提交 issue](https://github.com/morluto/rea/issues) 报告错误或建议功能，也可以[提交 pull request](https://github.com/morluto/rea/pulls) 改进代码或文档。
-
-开发设置和检查见 [CONTRIBUTING.md](https://github.com/morluto/rea/blob/main/CONTRIBUTING.md)，验证流程见[测试指南](https://github.com/morluto/rea/blob/main/docs/development/testing.md)。
-
 ## 免责声明
 
 负责任使用的相关指引请见 [DISCLAIMER.md](https://github.com/morluto/rea/blob/main/DISCLAIMER.md)。
 
-REA 用于合法的研究、教育、互操作性、软件保存，以及分析你拥有或获准检查的软件。
-
 本项目对非法或未经授权使用的立场涵盖所有 REA 版本、分发渠道和运行平台；
 每份副本仍适用其随附的许可。
+
+REA 用于合法的研究、教育、互操作性、软件保存，以及分析你拥有或获准检查的软件。
 
 ## 许可证
 

@@ -5,11 +5,62 @@ import CtaPanel from "../components/CtaPanel.astro";
 
 const cases = [
   {
-    tag: "原生 · x86 32-bit",
-    title: "DX-Ball：重建声像计算",
-    question: "游戏怎么根据物体位置计算左右声道的声像？",
+    tag: "网页游戏 · JavaScript",
+    title: "恐龙游戏：改变它的运行速度",
+    question: "游戏是怎么随着时间逐步加速的？",
     steps: [
-      "沿声音调用追踪到根据位置计算声像的辅助函数",
+      "定位游戏主循环中的速度更新逻辑",
+      "确认速度从 6 开始，只要低于 13，每次更新增加 0.001",
+      "带着可调速度滑块重建游戏并直接试玩",
+    ],
+    results: [
+      { k: "加速规则", v: "初速 6，上限 13，步进 +0.001" },
+      { k: "产物", v: "带速度滑块的可交互重建版" },
+    ],
+    href: "https://rea.tools/zh-CN/examples/dino-lab/",
+    image: "/assets/case-dino.jpg",
+    alt: "重建的恐龙游戏正在跳跃，旁边有速度滑块以及智能体的回答",
+  },
+  {
+    tag: "JavaScript · Electron",
+    title: "Notion：追踪一次复制，从页面到剪贴板",
+    question: "渲染进程里的剪贴板调用，最终怎么落到系统剪贴板？",
+    steps: [
+      "找到渲染进程暴露的剪贴板 API",
+      "沿 preload 脚本与 notion:clipboard:write IPC 通道追踪到主进程",
+      "检查富格式剪贴板数据的实际结构与序列化方式",
+    ],
+    results: [
+      { k: "追踪路径", v: "renderer → preload → IPC → main" },
+      { k: "数据形态", v: "文本与 HTML 富格式" },
+    ],
+    href: "https://rea.tools/zh-CN/showcase/notion/",
+    image: "/assets/case-notion.webp",
+    alt: "渲染进程窗口与主进程剪贴板之间的 IPC 桥接示意",
+  },
+  {
+    tag: "Android · APK",
+    title: "Aegis：重建一个 Android 应用的登录验证码",
+    question: "Aegis 身份验证器是如何生成六位登录验证码的？",
+    steps: [
+      "检查 APK 中的 TOTP 计算路径与密钥处理",
+      "确认应用将 30 秒时间段编号与账户密钥混合计算",
+      "用一个可以拨动的时钟重建六位验证码计算过程",
+    ],
+    results: [
+      { k: "算法周期", v: "30 秒时间段 · 6 位验证码" },
+      { k: "产物", v: "可拨动时钟的交互式重建演示" },
+    ],
+    href: "https://rea.tools/zh-CN/showcase/aegis/",
+    image: "/assets/case-aegis.jpg",
+    alt: "把时钟时间转换为 30 秒时间段和六位验证码的演示",
+  },
+  {
+    tag: "原生 · x86 32-bit",
+    title: "DX-Ball：还原游戏的声音左右定位",
+    question: "砖块的位置怎么决定你听到撞击声的左右声道方向？",
+    steps: [
+      "沿声音调用追踪到位于 0x00406400、根据位置计算声像的辅助函数",
       "检查指令流，确认查表与插值的具体做法",
       "把不完整的伪代码重写成可读的 C 实现",
     ],
@@ -17,42 +68,42 @@ const cases = [
       { k: "测试用例", v: "3,205 个原始 x86 用例全部通过" },
       { k: "字节复现", v: "编译后函数 63 字节完全一致" },
     ],
-    href: "https://rea.tools/showcase/dx-ball/",
+    href: "https://rea.tools/zh-CN/showcase/dx-ball/",
     repo: "https://github.com/N0zoM1z0/dx-ball",
     image: "/assets/case-dxball.webp",
     alt: "DX-Ball 游戏窗口两侧的扬声器图标，中间是一颗弹球",
   },
   {
-    tag: "JavaScript · Electron",
-    title: "Notion：追踪 Electron 剪贴板桥",
-    question: "渲染进程里的剪贴板调用，最终怎么落到系统剪贴板？",
+    tag: "原生 · CTF 逆向",
+    title: "CTF：破解一个 flag 校验程序",
+    question: "DownUnderCTF 的 masked squares 题目如何校验输入的 flag？",
     steps: [
-      "找到渲染进程暴露的剪贴板 API",
-      "沿 preload 脚本与 IPC 通道追踪到主进程",
-      "检查富格式剪贴板数据的实际结构与序列化方式",
+      "检查 flag 校验程序的掩码表与运算逻辑",
+      "将 26 个掩码转化为 26 组线性方程并求解",
+      "用原始二进制程序运行验证解出的 flag",
     ],
     results: [
-      { k: "追踪路径", v: "renderer → preload → IPC → main" },
-      { k: "数据形态", v: "富格式（含 HTML 片段）" },
+      { k: "校验结构", v: "26 个掩码 → 26 组方程" },
+      { k: "验证方式", v: "原程序直接确认通过" },
     ],
-    href: "https://rea.tools/showcase/notion/",
-    image: "/assets/case-notion.webp",
-    alt: "渲染进程窗口与主进程剪贴板之间的 IPC 桥接示意",
+    href: "https://rea.tools/zh-CN/showcase/ctf/",
+    image: "/assets/case-ctf.jpg",
+    alt: "flag 校验程序的掩码与方程求解示意",
   },
   {
     tag: "旧版二进制 · PC-98 16-bit",
-    title: "TH04：恢复 DOS 环形子弹的计算",
+    title: "TH04：还原 DOS 游戏的环形弹幕",
     question: "弹幕环的固定角度和瞄准角度是怎么算出来的？",
     steps: [
       "检查原始 PC-98 游戏的 16 位指令",
-      "恢复固定角度与瞄准角度的两套计算路径",
+      "恢复固定角度与瞄准角度的两套计算路径（16 颗子弹，间隔 16 个角度单位）",
       "把重建的 C++ 与当年编译器输出逐字节对比",
     ],
     results: [
       { k: "指令宽度", v: "16-bit" },
       { k: "产物", v: "可对比的 C++ 重建" },
     ],
-    href: "https://rea.tools/showcase/th04/",
+    href: "https://rea.tools/zh-CN/showcase/th04/",
     repo: "https://github.com/N0zoM1z0/th04",
     image: "/assets/case-th04.webp",
     alt: "弹幕游戏中围绕中心发射点旋转排列的一圈子弹",
@@ -68,7 +119,7 @@ const cases = [
     eyebrow="实战案例"
     title="把「看不懂」变成通过的测试"
     lead="每个案例都记录目标、提出的问题、REA 提供的信息，以及最终可以被验证的结果。这些不是演示截图，而是可复现的分析过程。"
-    meta={["案例数量|3 个", "产出形态|C / C++ 重建", "验证方式|逐字节对比"]}
+    meta={["案例数量|6 个", "覆盖目标|原生 · JS · APK · CTF", "验证方式|测试与逐字节对比"]}
   />
 
   <section class="border-b border-line bg-paper">

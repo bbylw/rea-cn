@@ -224,6 +224,97 @@ const allGuides = [
     if (copyStatusEl) copyStatusEl.textContent = msg;
   };
 
+  // Copy section as Markdown (synced with upstream feat: copy a guide section as Markdown)
+  const nodeToMarkdown = (node: Node): string => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      return (node.textContent ?? "").replace(/\s+/g, " ");
+    }
+    if (!(node instanceof HTMLElement)) return "";
+    if (node.dataset.sectionCopyBtn === "1" || node.classList.contains("guide-code-bar")) return "";
+
+    const tag = node.tagName.toLowerCase();
+    const childrenMd = () => Array.from(node.childNodes).map(nodeToMarkdown).join("").trim();
+
+    if (tag === "h2") return `## ${childrenMd()}\n\n`;
+    if (tag === "h3") return `### ${childrenMd()}\n\n`;
+    if (tag === "p") {
+      const t = childrenMd();
+      return t ? `${t}\n\n` : "";
+    }
+    if (tag === "strong" || tag === "b") return `**${childrenMd()}**`;
+    if (tag === "em" || tag === "i") return `*${childrenMd()}*`;
+    if (tag === "code") {
+      if (node.closest("pre")) return node.textContent ?? "";
+      return `\`${(node.textContent ?? "").trim()}\``;
+    }
+    if (tag === "pre") {
+      const code = (node.querySelector("code")?.textContent ?? node.textContent ?? "").trim();
+      return `\`\`\`\n${code}\n\`\`\`\n\n`;
+    }
+    if (tag === "a") {
+      const href = node.getAttribute("href") ?? "";
+      const text = childrenMd();
+      return href ? `[${text}](${href})` : text;
+    }
+    if (tag === "ul") {
+      const items = Array.from(node.children)
+        .filter((el) => el.tagName.toLowerCase() === "li")
+        .map((li) => `- ${Array.from(li.childNodes).map(nodeToMarkdown).join("").trim()}`);
+      return `${items.join("\n")}\n\n`;
+    }
+    if (tag === "ol") {
+      const items = Array.from(node.children)
+        .filter((el) => el.tagName.toLowerCase() === "li")
+        .map((li, idx) => `${idx + 1}. ${Array.from(li.childNodes).map(nodeToMarkdown).join("").trim()}`);
+      return `${items.join("\n")}\n\n`;
+    }
+    if (tag === "blockquote") {
+      const t = childrenMd()
+        .split("\n")
+        .map((line) => `> ${line}`)
+        .join("\n");
+      return `${t}\n\n`;
+    }
+    if (tag === "details") {
+      const summary = node.querySelector("summary")?.textContent?.trim() ?? "";
+      const body = Array.from(node.children)
+        .filter((el) => el.tagName.toLowerCase() !== "summary")
+        .map(nodeToMarkdown)
+        .join("")
+        .trim();
+      return `### ${summary}\n\n${body}\n\n`;
+    }
+    return Array.from(node.childNodes).map(nodeToMarkdown).join("");
+  };
+
+  headings.forEach((h) => {
+    const section = h.closest("section");
+    if (!section || h.dataset.sectionCopyWired) return;
+    h.dataset.sectionCopyWired = "1";
+
+    const titleText = h.textContent?.trim() ?? "";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.dataset.sectionCopyBtn = "1";
+    btn.className = "guide-section-copy-btn";
+    btn.textContent = "复制 Markdown";
+    btn.setAttribute("aria-label", `将「${titleText}」复制为 Markdown`);
+    btn.addEventListener("click", async () => {
+      const md = nodeToMarkdown(section).replace(/\n{3,}/g, "\n\n").trim();
+      try {
+        await navigator.clipboard.writeText(md);
+        btn.textContent = "已复制";
+        announceCopy(`已将「${titleText}」复制为 Markdown`);
+        setTimeout(() => (btn.textContent = "复制 Markdown"), 1800);
+      } catch {
+        btn.textContent = "复制失败";
+        announceCopy("复制失败，请手动复制");
+        setTimeout(() => (btn.textContent = "复制 Markdown"), 1800);
+      }
+    });
+    h.appendChild(btn);
+  });
+
   document.querySelectorAll<HTMLElement>(".guide-prose pre, .guide-prose [data-copy-box]").forEach((box) => {
     if (box.dataset.copyWired) return;
     box.dataset.copyWired = "1";
@@ -286,12 +377,33 @@ const allGuides = [
 
 <style is:global>
   .guide-prose h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
     font-family: var(--font-display);
     font-size: clamp(1.45rem, 2.6vw, 1.9rem);
     line-height: 1.3;
     color: var(--color-ink);
     border-top: 1px solid var(--color-line);
     padding-top: 2rem;
+  }
+  .guide-section-copy-btn {
+    cursor: pointer;
+    border: 1px solid var(--color-line-2);
+    background: var(--color-paper-2);
+    padding: 0.2rem 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .guide-section-copy-btn:hover {
+    border-color: var(--color-ink);
+    color: var(--color-ink);
   }
   .guide-prose > section:first-child h2 {
     border-top: none;

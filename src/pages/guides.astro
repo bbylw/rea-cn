@@ -120,11 +120,35 @@ const docs = [
 
   <section class="border-b border-line bg-paper">
     <div class="shell py-16 sm:py-20">
-      <ul class="border-t border-line">
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div class="relative w-full max-w-md">
+          <label for="guide-search" class="sr-only">搜索指南</label>
+          <input
+            id="guide-search"
+            type="search"
+            placeholder="搜索指南标题、主题或步骤…"
+            autocomplete="off"
+            class="w-full border border-line-2 bg-paper-2 px-4 py-2.5 pr-16 font-mono text-[13.5px] text-ink placeholder:text-muted focus:border-ink focus:outline-none"
+          />
+          <button
+            id="guide-search-clear"
+            type="button"
+            hidden
+            class="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer px-2 py-1 font-mono text-[11px] text-muted transition-colors hover:text-ink"
+          >
+            清除
+          </button>
+        </div>
+        <p id="guide-search-count" class="font-mono text-[12px] tracking-[0.06em] text-muted" aria-live="polite"></p>
+      </div>
+
+      <ul id="guide-list" class="border-t border-line">
         {
           guides.map((g, i) => (
             <li
               data-reveal
+              data-guide-item
+              data-search-text={`${g.eyebrow} ${g.title} ${g.body} ${(g.route ?? []).join(" ")}`.toLowerCase()}
               style={`--reveal-delay:${i * 80}ms`}
               class="row-lift border-b border-line py-9 sm:py-11"
             >
@@ -186,8 +210,47 @@ const docs = [
           ))
         }
       </ul>
+      <p id="guide-search-empty" hidden class="border-b border-line py-12 text-center font-mono text-[13.5px] text-muted">
+        没有匹配的指南
+      </p>
     </div>
   </section>
+
+<script>
+  const input = document.getElementById("guide-search") as HTMLInputElement | null;
+  const clearBtn = document.getElementById("guide-search-clear") as HTMLButtonElement | null;
+  const countEl = document.getElementById("guide-search-count");
+  const emptyEl = document.getElementById("guide-search-empty");
+  const items = Array.from(document.querySelectorAll<HTMLLIElement>("[data-guide-item]"));
+
+  const applyFilter = () => {
+    if (!input) return;
+    const q = input.value.trim().toLowerCase();
+    const terms = q ? q.split(/\s+/) : [];
+    let visible = 0;
+
+    items.forEach((item) => {
+      const hay = item.dataset.searchText ?? "";
+      const match = terms.every((t) => hay.includes(t));
+      item.hidden = !match;
+      if (match) visible += 1;
+    });
+
+    if (clearBtn) clearBtn.hidden = !q;
+    if (emptyEl) emptyEl.hidden = visible > 0;
+    if (countEl) {
+      countEl.textContent = q ? `匹配 ${visible} / ${items.length} 篇指南` : "";
+    }
+  };
+
+  input?.addEventListener("input", applyFilter);
+  clearBtn?.addEventListener("click", () => {
+    if (!input) return;
+    input.value = "";
+    applyFilter();
+    input.focus();
+  });
+</script>
 
   <section class="border-b border-line bg-paper-2">
     <div class="shell py-16 sm:py-20">
